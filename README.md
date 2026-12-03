@@ -30,9 +30,9 @@ Run `npm run setup` again whenever you like: it fills in what you skipped, and i
 | `funders/` | `_template.md` (a funder, donor or client file), `_index.md` by status, and `_org-facts.md`: the standard answers for grant and due-diligence forms. |
 | `projects/` | `_index.md`, the registry of workstreams (kind, goal, memo code, owner, where the tasks live, and how an agent labels a task), and `example-workstream/overview.md`, the shape of one workstream. |
 | `meetings/`, `email/`, `docs/slack/` | The templates of a meeting note (with exact quotes and the full transcript), an email month digest, and a chat month digest. |
-| `summaries/` | `context-sheet.md` (one card per meeting: who comes, what is known, what is open) and `days/_template.md` (the rundown of a day). |
-| `scripts/` | The playbooks: `nightly-sync.md`, `daily-review.md`, `meeting-followups.md`; `lessons.md` (rules from your corrections); `task-predictions.md` (what the sync changed in your tasks, your verdicts, and what it learned); `sync-state.md`, `sync-log.md`, `slack-channels.md`. |
-| `skills/` | Twenty skills, listed with when to use each in `skills/README.md`. See below. |
+| `summaries/` | `context-sheet.md` (one card per meeting: who comes, what is known, what is open), `days/_template.md` (the rundown of a day), and `topic-map.md` (where each topic lives on every platform, so a draft goes to the right place). |
+| `scripts/` | The playbooks: `nightly-sync.md`, `daily-review.md`, `meeting-followups.md`; `lessons.md` (rules from your corrections); `task-predictions.md` (what the sync changed in your tasks, your verdicts, and what it learned); `availability-learning.md` (the same for your bookable hours); `memo-examples.md` (the shape of memos you praised); `sync-state.md`, `sync-log.md`, `slack-channels.md`. |
+| `skills/` | Twenty-six skills, listed with when to use each in `skills/README.md`. See below. |
 | `me/` | `writing-voice.md`, `key-links.md`, `goals.md`, and `time-tracking-projects.md` (one project per kind of work, if you track time). |
 | `writing/`, `drafts/`, `asana/`, `inbox/`, `raw/` | Your own writing (for the voice skill), drafts waiting for you, the nightly copy of your tasks, the drop zone for new files, and the originals kept forever. |
 | `dot-gitignore` | Becomes `.gitignore` in your vault: secrets and private exports stay out of git. |
@@ -45,7 +45,7 @@ Each skill is how to do one kind of task the way you want it: the steps, the che
 |---|---|
 | `my-writing-voice` | Drafts that sound like you and not like an AI: lessons from an AI-detector, the patterns to avoid, hard rules, an iterative process, and a learning loop that learns from your edits. |
 | `email-reply-drafts` | Gmail reply drafts in the right thread, with context lookup, scheduling (free times or a poll), safe links, and a memo you can act on in one read. |
-| `slack-message-drafts` | Internal chat drafts: reply in a thread, or a new subject as a header post plus a thread message. |
+| `slack-message-drafts` | Internal chat drafts: finds the place where the topic already lives, then a reply in a thread, or a new subject as a header post plus a thread message. |
 | `slack-announcement` | Announcements to your community: format, channel routing, tagging, posting guidelines, approval before posting. |
 | `external-newsletter-submissions` | Items and copy you send to someone else's newsletter. |
 | `inbox-cleanup` | The nightly inbox upkeep: archives machine and group mail and acted-on action mail, never a real conversation. |
@@ -55,9 +55,19 @@ Each skill is how to do one kind of task the way you want it: the steps, the che
 | `back-of-envelope-estimate` | A quick cost-effectiveness estimate of a funding request, as a spreadsheet with three scenarios. |
 | `application-rolling-review` | Rates new rolling applications to a program against your rubric and flags strong fits. |
 | `guest-list-crm-match`, `event-guest-import` | Brings guest and attendee lists from an event platform into your CRM, with a same-person check. |
+| `funder-proposal` | A proposal for one funder: what they already know, strategy first, each idea explained with evidence, a budget that sums, and the hand-off as a tab of your document. |
+| `task-project-structure` | How a project in your task manager is laid out: work packages, milestones, descriptions a stranger understands, and a "Misc to file" section the nightly sync empties. |
+| `conference-logging` | A record of each conference: the attendee list, who you met, a daily debrief, a check three months later, and a closeness score per person. |
+| `booking-availability` | Keeps your bookable hours right through travel, and suggests changes that learn from your yes and no. Needs a booking tool with a connector. |
+| `focus-card` | Writes the card "Today's focus" of the Memo Inbox: what is planned today and the time your time tracker saw on each item. |
+| `codex-backup-helper` | Runs a helper task on GPT through the Codex command line when your Claude usage is at its limit. |
 | `course-dry-run` | Simulates a full run of a course with learners, a facilitator and an auditor before real people take it. |
 | `check-work`, `skill-audit`, `model-trial` | Quality: an independent check of a helper's output, a test of a skill on a throwaway case, and a blind trial of a cheaper model. |
 | `browser-extension`, `merge-conflict-helper`, `ios-shortcut-install` | Building a Chrome extension, resolving git merge conflicts safely, and putting an iOS Shortcut on an iPhone. |
+
+## Where everything lives
+
+The vault is one part of a larger setup: the Memo app, the agents, the schedule, the Claude settings and the connectors are on the Mac that runs Memo, outside this repository. `WHERE-EVERYTHING-LIVES.md` in memo-starter is the map of all of it: every folder, every scheduled job, where the skills are linked in, what is backed up where, and the order to set it up from zero.
 
 ## Placeholders
 

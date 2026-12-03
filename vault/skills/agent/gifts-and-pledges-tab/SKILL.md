@@ -51,7 +51,7 @@ Fill in later. The column layout below is the default. If the sheet differs, cha
 
 - Gifts through [ONLINE_GIVING_PLATFORMS]: they come in through the bank feed and need no pledge row, unless the sheet's rules say otherwise.
 - Anything in the bookkeeper's columns.
-- Sending anything to the bookkeeper or a donor. This skill writes the tab and a memo, nothing else.
+- Sending anything to the bookkeeper or a donor. This skill writes the tab, two drafts and a memo; [YOUR_FIRST_NAME] sends.
 
 ## Steps
 
@@ -78,7 +78,9 @@ Run the whole skill in one helper.
 8. File the award letter, agreement or notice as a PDF in [GRANT_LETTERS_FOLDER] and paste the link in Q. Link the thank-you or acknowledgement letter in R. A DAF or platform gift gets no tax-receipt language in its acknowledgement: the donor got their receipt from the fund.
 9. Leave the bookkeeper's columns alone.
 10. Read the whole row back (Google Sheets get_values) and compare it cell by cell with the source document. Fix anything that differs.
-11. Report to [YOUR_FIRST_NAME] in a memo:
+11. Make sure [BOOKKEEPER_NAME] is informed. Search the mail for an open thread of [YOUR_FIRST_NAME] with them about the year end, pledges or this grant. If one exists, add the new gift to the unsent draft in that thread, or draft a reply there; if none exists, draft a new email. Say what came in (the legal name of the grantor, the amount, the date, the restriction), the row number in the tab, where the letter is filed, and what they should do (record the pledge, track a restriction, expect payment). Follow `skills/agent/email-reply-drafts/SKILL.md`. A draft only.
+12. Draft a thank-you to the contact person of the grantor, in the existing thread with them if there is one, in the voice of [YOUR_FIRST_NAME] (`skills/my-writing-voice` and `email-reply-drafts`). No tax-receipt language for DAF or platform gifts. Once it is sent, link it in R.
+13. Report to [YOUR_FIRST_NAME] in a memo, with both draft links:
     - For each new or changed row: the row number, each value written in the tax-form and internal columns, the source for the legal name and address (the tax ID and where it was checked), the Drive link, and anything left blank and why.
     - For the monthly sweep: every source checked, and every row added or changed, with a link on each line.
 
@@ -88,7 +90,8 @@ Run the whole skill in one helper.
 - Each row read back matches its source document cell by cell.
 - The letter is filed in [GRANT_LETTERS_FOLDER] and linked in Q.
 - The bookkeeper's columns are untouched.
-- The memo lists each value, the tax ID source and the Drive link.
+- [BOOKKEEPER_NAME] has a draft that tells them about the gift (step 11), and the grantor's contact has a thank-you draft (step 12).
+- The memo lists each value, the tax ID source, the Drive link and both draft links.
 
 ## Pitfalls
 
@@ -98,4 +101,6 @@ Run the whole skill in one helper.
 - Personal details dropped instead of moved to U.
 - A net-of-fees amount in the amount column. The tax form wants the gross amount; the fee note goes in T.
 - A conditional grant logged with a pledge date before its condition is met.
-- Emailing [BOOKKEEPER_NAME] or the donor from this skill. Drafts for [YOUR_FIRST_NAME] only (CLAUDE.md, "Draft, do not send").
+- Sending email from this skill. [BOOKKEEPER_NAME] and the donor get drafts that [YOUR_FIRST_NAME] sends (CLAUDE.md, "Draft, do not send"); steps 11 and 12 are drafts only.
+- Forgetting the bookkeeper. Every new row needs step 11.
+- Asking the bookkeeper about a check. A paper check usually comes to [YOUR_FIRST_NAME] first: ask [YOUR_FIRST_NAME] before anyone else.

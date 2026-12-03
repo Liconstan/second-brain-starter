@@ -8,16 +8,16 @@ source: the Memo starter kit. Change it as [YOUR_FIRST_NAME] corrects the review
 
 The memo "Daily review" arrives Monday to Friday at [DAILY_REVIEW_HOUR]:00 by the clock of the Mac, for the agent `second`. [TASK_MANAGER] is the source of truth for tasks. Give times in the current zone of [YOUR_FIRST_NAME], from `memo tz` (with no recent report: [YOUR_TIMEZONE]).
 
-The agent that sends the review memo also does the follow-up when [YOUR_FIRST_NAME] replies: the focus blocks that were picked, and the tasks the reply asks for.
+The agent that sends the review memo also does the follow-up when [YOUR_FIRST_NAME] replies: the tasks the reply asks for, and the focus blocks that were picked, if that section is on.
 
 0. **Memo refresh.** Run `memo list --to [MEMO_OWNER]`. For each open memo that you sent, check the sent mail, the drafts, the chat, [TASK_MANAGER] and the calendar for what changed since it was sent. If something changed, add one note with `memo note <id> --from <your name>`: a bold first line with the change and its time, two or three bullets, and the new next step; then `memo brief <id> --next "<new step>"`. No note when nothing changed.
-1. Read `asana/tasks.md` (last night's snapshot), then check [TASK_MANAGER] live for changes since.
+1. Read `asana/tasks.md` (last night's snapshot), then check [TASK_MANAGER] live for changes since. Then write the task card of the Inbox again: `[MEMO_APP_PATH]/data/asana-mine.json`, from the open tasks of [YOUR_FIRST_NAME] as they are now, in the shape that step 9 of `nightly-sync.md` gives.
 2. **Done check before listing.** Before a task goes under Overdue, Due today or a focus block, look for proof that it is done already: the sent mail, the chat messages of [YOUR_FIRST_NAME] and the replies to them, the form or page itself, the meetings since the task was set. Done with proof: tick it and name it under "Ticked as done" with the link. Likely done but unsure: list it under "Done? Reply yes to tick" with the evidence, not as overdue.
 3. Read today's calendar and this week's.
 4. Send [YOUR_FIRST_NAME] one memo, impact 3, effort short, with `--due` today, workstream SYS. Leave out each section that is empty:
-   - **Overdue** tasks of [YOUR_FIRST_NAME], each with its link.
+   - **Overdue** tasks of [YOUR_FIRST_NAME], each with its link. Leave out a task that waits on an outside party and has no date of its own. For a task whose date another party sets, list it only if its source (the mail, the form, the agreement) really gives that date.
    - **Due today**, then **this week**.
-   - **Up to three focus blocks** for free time today or tomorrow, each tied to a task: start, end, task. Ask: "Reply with the numbers to add." Create only the blocks that get a yes, as private holds with no guests. Never move a meeting with other people.
+   - **Up to three focus blocks** for free time today or tomorrow, each tied to a task: start, end, task. Ask: "Reply with the numbers to add." Create only the blocks that get a yes, as private holds with no guests. Never move a meeting with other people. This section is a preference: {on}. The owner of the system this kit comes from turned it off after a month (picking by number each morning was one decision too many) and kept only the blocks that a rule creates, such as the travel blocks of `booking-availability`. If [YOUR_FIRST_NAME] says to stop, write {off} here and leave the section out.
    - Tasks of teammates that block [YOUR_FIRST_NAME].
    - **Private to bring up today**: for each of today's meetings, the open private rows of `people/_to-cover.md` (the ones that cannot go on the invite): the meeting, the item, why, the source link. Then the rows marked "must cover".
    - **People merged** in last night's sync, from `people/_merged/merges.md`: one line each, and the possible pairs. Ask to flag a wrong one; undo a merge that is flagged.
@@ -26,7 +26,7 @@ The agent that sends the review memo also does the follow-up when [YOUR_FIRST_NA
    - **Applicants to look at** (only when [PROGRAM_NAME] takes rolling applications): follow `skills/agent/application-rolling-review`. Each new strong applicant with the link to their record, then the new maybes in one line each. The skill keeps the records it already rated in `scripts/applications-flagged.md`.
    - **What last night's sync changed in tasks**, from the Pending table of `scripts/task-predictions.md`: one numbered line per change, with the task link, what changed and the one-line reason. Ask: "Reply with the numbers that were wrong, and why."
    - **Last week by project** (Mondays only, if [YOUR_FIRST_NAME] tracks time with [TIME_TRACKER]): the hours of the past Monday to Sunday per project of `me/time-tracking-projects.md`, each as a share of tracked time, next to its target. Skip it when the time tracker is not connected.
-5. Keep it short. No memo when nothing is overdue, nothing is due this week, and there is no free time to block: close the review memo with "nothing due".
+5. Keep it short. No memo when nothing is overdue, nothing is due this week, and there is no free time to block: close the review memo with "nothing due". The review memo itself always closes with `memo close <id> --routine`: it is a scheduled memo and needs no answer memo.
 
 The verdicts: when [YOUR_FIRST_NAME] replies, write a verdict on each row of the Pending table of `scripts/task-predictions.md`: right, or wrong with the reason in the words of [YOUR_FIRST_NAME]. Rows not mentioned are right. Undo each wrong change the same day. Move the rows to the Done table, and update "What I have learned": a short rule for each pattern the reasons show, merged with the rules there. Keep that section under 30 lines.
 
