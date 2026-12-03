@@ -36,13 +36,17 @@ source: the Memo starter kit
 
 ## Steps
 
+0. For a new message (not a reply to a thread that [YOUR_FIRST_NAME] asked about), read the topic in `summaries/topic-map.md` first: it lists where the topic lives on every platform. If the live place is a chat thread and not mail, say so in the memo and offer that place instead.
 1. List the Gmail drafts first. Match each draft to its thread by thread id. When a reply is asked for, fill the existing draft of [YOUR_FIRST_NAME] rather than start a second one.
 2. Read the whole thread, and check the sent mail in it. If [YOUR_FIRST_NAME] answered already, say so and leave the stale draft alone.
 3. Pull context before you interpret or answer. Look up every person named or copied in the thread, not only the sender: their file in `people/`, then the CRM if one is set (their programs and roles). Never write "nice to meet you", or suggest someone for a role, before that check shows the person is new to [YOUR_FIRST_NAME] and not in that role already. Then: the row in `people/_team.md` for a teammate, the last three files of `summaries/days/`, and a search of the vault for the thread's subject or project. Use it to read what they mean and what [YOUR_FIRST_NAME] said already. Keep private items out of the draft.
 4. Scheduling.
    - A meeting with two or more other people: make a poll with the poll tool instead of listing times. In Chrome: specific dates, the time zone of [YOUR_FIRST_NAME], a range of free hours. Sign in to the poll under the first name of [YOUR_FIRST_NAME] and fill in the availability from Google Calendar: every slot with no event that is accepted or still undecided. Check the grid against the calendar with a zoomed screenshot. Put the poll link in the draft as a link on a few words. In the memo, say the availability is filled in and from which calendar.
-   - A call with one person: 2 or 3 specific free times from Google Calendar, in the current time zone, plus the booking link. Never write "I'll pick a time".
-5. Write in the voice of [YOUR_FIRST_NAME]: read `skills/my-writing-voice/SKILL.md` first, and the section "How [YOUR_FIRST_NAME] writes to them" in the reader's `people/` file.
+   - A call with one person: 2 or 3 specific free times from Google Calendar, in the current time zone (`memo tz`), plus the booking link, written out as its address. Never write "I'll pick a time".
+   - Every link in a draft, the booking link too: written out, never a hyperlink on words, and split as step 7 says. A plain-text body is not enough: the connector can still rewrite it. The draft check of Memo (`scripts/draft_lint_hook.py`) refuses a draft that breaks this.
+   - A link to one of your own programs or forms carries your tracking tags, if [YOUR_ORG] has a standard for them.
+5. An email with many questions or points: answer point by point. Quote each of the sender's points and put the answer under it in a second color, so both read like a thread.
+   Write in the voice of [YOUR_FIRST_NAME]: read `skills/my-writing-voice/SKILL.md` first, and the section "How [YOUR_FIRST_NAME] writes to them" in the reader's `people/` file.
 6. Save it as a Gmail draft, as a reply in the original thread: pass the id of the last message as the reply-to message id. Never start a new email to the same person on the same topic, even to switch to another address of theirs; if the address matters, keep the thread and mention the address in the memo. The other way round: a new subject is a new email, even to the same people. Start it with no reply-to id and a fresh subject with no "Re:". Never send.
    Several emails to the same people at once: give each email one purpose, number them in the subject as "part 1 of N", open part 1 with the list of all parts, and in the others point to the part that holds a topic instead of repeating it. Point to a shared sheet that holds the details rather than restating its rows.
 7. Links. Some Gmail connectors rewrite every address they detect, even a bare domain, into a google.com/url redirect, in create and update, and in a plain body even the visible text. Test this once with a throwaway draft and note the result in `CLAUDE.md`. If yours does it:
@@ -68,4 +72,9 @@ source: the Memo starter kit
 - "I'll pick a time" in the place of free times or a poll.
 - A new email to switch addresses on a live topic; a "Re:" on a new subject.
 - Bare domains and addresses in the body that the connector rewrites.
+- A plan that is still being explored, written to an outsider as if it will happen. Recap what was decided and leave open plans for the call or a later email.
+- A candidate described to a funder or a reference without the known people they work with. Name each one and say how they are connected. A garbled name in a transcript is a question for [YOUR_FIRST_NAME], not a reason to leave it out.
+- A list of grantees or projects with names only. Give each a one-line plain description, and spell out acronyms.
+- An ask carried over from an earlier agent draft. Only the asks of [YOUR_FIRST_NAME] go in; an open plan is stated as what we will do, not as a request.
+- Naming the organisations of people the reader already knows. Leave them out.
 - A stand-in such as "link to the doc" in the place of the link.

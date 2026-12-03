@@ -12,7 +12,7 @@ Trigger: Memo sends `main` a memo "Follow-up: <meeting>" about 30 minutes after 
 
 ## Steps
 
-1. Find the notes of the meeting in [MEETING_NOTES_TOOL], by date and title. No notes yet: try again on the next `memo wait`, for at most 3 hours; then say in the memo that no notes exist.
+1. Find the notes of the meeting in [MEETING_NOTES_TOOL], by date and title. No notes there: check for a second recorder first, since one tool can miss a call that another caught (for example the notes that the video call tool itself attaches to the calendar event, or mails to [YOUR_FIRST_NAME]). The next-step list of an automatic summary can contradict the transcript: check each item against what was said. Neither yet: try again on the next `memo wait`, for at most 3 hours; then say in the memo that no notes exist.
 2. Read the summary, then the transcript for owners, dates and exact asks. The transcript outranks the summary. Never invent an owner.
 3. List per person: the decisions that affect them, and their action items with any date that was said. Leave out items nobody owns, and items that were only floated.
 4. Leave out anything sensitive: criticism of the work of a person or of an outside organisation, pay, hiring doubts, health, personal matters, and anything about a person marked `never publish`. Those stay in the memo to [YOUR_FIRST_NAME] only.

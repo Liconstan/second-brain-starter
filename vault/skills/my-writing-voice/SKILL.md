@@ -152,7 +152,11 @@ If a link is needed but unknown, leave a clear marker in curly brackets like {li
 
 **People at the same organization.** When emailing two or more people at the same organization, mention the other outreach in one line: "Just so you know, I also emailed Sam about advising us and getting our programs into the newsletter." If the other person might be the better owner of an ask, say so and let them redirect: "If you'd rather be the one I talk to about that, just let me know!" Exception: don't name one person to another when they may be competing for the same thing (for example two candidates for one role). Flag that choice in chat instead.
 
-**Calendar link.** The booking link is [BOOKING_LINK]. Offer it only when there's something worth a real conversation: a partnership or collaboration, a new advisory or leadership role, an open-ended decision, or several related asks that are easier to talk through. Don't add it to simple asks like filling out a form, skimming a doc, or updating a listing. Keep it to one line, linked on the word "calendar": "If it's easier to talk through any of this, you can grab time on my calendar."
+**Calendar link.** The booking link is [BOOKING_LINK]. Offer it only when there's something worth a real conversation: a partnership or collaboration, a new advisory or leadership role, an open-ended decision, or several related asks that are easier to talk through. Don't add it to simple asks like filling out a form, skimming a doc, or updating a listing. Keep it to one line, with the link written out, never hidden behind a word: "If it's easier to talk through any of this, you can grab time on my calendar: [BOOKING_LINK]"
+
+## LinkedIn
+
+- **A connection note to someone new is limited to 200 characters**, counting spaces. Count before you hand it over and stay under 200. One sentence of who the writer is and why, then the ask. The longer message goes after they accept.
 
 ## Slack
 
@@ -170,7 +174,8 @@ The list above fits quick DMs. Posts to a team channel or thread read differentl
 - Narrate what happened in order, in full sentences: "Spoke recently to Jordan who generously offered... I told them that... and they agreed. I will put @Sam in the email chain to arrange for this."
 - Run as one or two flowing paragraphs, not a stack of one-line messages. A sentence may end with no period.
 - Open with the news or "Update:" or "Okay I've...", with no greeting and no sign-off.
-- Hedge the writer's own view softly: "Preliminarily, I think...", "We should probably also...", "this seems to be a good forcing function".
+- Hedge the writer's own view softly: "Preliminarily, I think...", "We should probably also...", "this seems to be a good forcing function", "it looks pretty good". Give feedback as a mild verdict, not a strong one.
+- Give the short reason ("to avoid confusion"), not the technical one. Link file names to the file.
 - Put the @-mention at the start of the ask, as a full question: "@Robin What do you think about sending it out to all our newsletter subscribers..."
 - Close the floor openly: "Let me know if others have different thoughts."
 - Use no exclamation marks, and keep "Wdyt" for DMs.
@@ -197,6 +202,8 @@ Defaults that make team messages move work forward. Drop any that [YOUR_FIRST_NA
 - Don't add fake typos or invent details to sound specific. Only use facts that are true.
 
 ## Patterns to avoid
+
+Words that [YOUR_FIRST_NAME] dislikes, in any sense: {list them here as they come up, each with what to say instead. Every writer has a few; an agent overuses them until told.}
 
 | Pattern | Flagged example | Write instead |
 |---|---|---|

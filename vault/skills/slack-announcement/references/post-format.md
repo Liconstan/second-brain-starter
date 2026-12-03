@@ -22,7 +22,7 @@ Write in the markdown the Slack tools accept: `**bold**`, `-` bullets, `[text](u
 
 - 🦅 or 🧠 or another thematic emoji for the title. Match the organization or topic.
 - 📅 for deadlines
-- ⭐ for the closing link line
+- ⭐ for the closing link line, when the post needs one. If the main link already appears earlier (a resource post with its names linked in the bullets), leave the ⭐ line out: one visible call to action is the rule, not the star
 - Don't stack emojis. One per line, max.
 
 ## Title prefixes by type

@@ -53,6 +53,20 @@ Map: Saves each new meeting with a summary and the full transcript.
 - Write `meetings/YYYY-MM-DD-slug.md` from `meetings/_template.md`: a summary, the decisions, and the action items with their owners. Each claim about what a person said gets a short exact quote. The full transcript goes at the end. The transcript outranks the summary of the tool; never invent an owner.
 - Link the attendees with `[[people/first-last]]`. Add the meeting to `meetings/_index.md`.
 - If the workspace denies transcript access, write the summary only and note it in the log.
+- Very personal content or a secret (a passcode) in a raw transcript or a document export, here and in step 4: add that raw path to `.gitignore`, so it stays on the Mac only. Keep the vault note in git without the secret, pointing to the raw file instead of copying the transcript.
+
+## 1b. A second recorder (optional)
+
+Map: Saves the meetings that only a second tool recorded, and keeps its transcript as a second opinion for the others.
+
+Why: no recorder catches every call. If the video call tool of [YOUR_FIRST_NAME] also writes notes and a transcript (as a document attached to the calendar event, or sent by mail), a meeting that [MEETING_NOTES_TOOL] missed is otherwise saved as a plain document, and its decisions and asks miss a day. Skip this step when there is no second recorder.
+
+- List the notes documents of the second recorder that are newer than its watermark in `sync-state.md`. A document search lists only what [YOUR_FIRST_NAME] owns or opened, so also take the ones linked from tonight's calendar events and mail.
+- Drop copies of the same meeting (the same title and start time): keep the copy of [YOUR_FIRST_NAME], else the newest.
+- Match each to a meeting of [MEETING_NOTES_TOOL]: a start within 15 minutes, or a title that clearly matches.
+- Second recorder only: write `meetings/YYYY-MM-DD-slug.md` in the usual format, with its source in the frontmatter, the attendees from the document and the invite, and the transcript at the end. It gets a context card, and its action items go into the people pass, the to-cover list and the rundown like any meeting.
+- Both: keep both, never merge the transcripts. Save the export under `raw/docs/`, and add its link to the frontmatter of the meeting file. Use it to decide: when a key point turns on a name, a number, a date or a speaker that one transcript garbles, check the other and write "A says X; B says Y" under the audit flags, with the reading that other sources support.
+- Move the watermark. Log line: `second recorder N only, M paired`.
 
 ## 2. Gmail to `email/`
 
@@ -61,7 +75,7 @@ Map: Saves the mail threads you took part in.
 - Search the threads newer than the watermark where [YOUR_FIRST_NAME] sent a message, or is a direct recipient of a message that a person wrote. Also threads with [YOUR_FIRST_NAME] in To or Cc and at most 8 people in all, written by a person.
 - Tag a thread `needs you:` with one clause when its newest message asks [YOUR_FIRST_NAME] something or waits on a decision, and there is no reply since. The daily review reads these tags.
 - Skip newsletters, notifications, calendar mail, receipts, and automated senders.
-- Save the plain text of each thread to `raw/gmail/<thread_id>.txt`. On a later run, add a new file `raw/gmail/<thread_id>-<date>.txt` for the new messages; do not overwrite.
+- Save the plain text of each thread to `raw/gmail/<thread_id>.txt`. On a later run, add a new file `raw/gmail/<thread_id>-<date>.txt` for the new messages; do not overwrite. Before you write any raw file, check that the path does not exist yet: a helper once overwrote a raw file that it took for new.
 - Add one section per thread to `email/YYYY-MM.md`, in the format of `email/_template.md`. If the thread is already in the file of that month, update its section.
 - Keep `email/_correspondents.md` current.
 - Attachments: do not download or copy them. List each one under its thread: the file name and the link to its message.
@@ -83,6 +97,7 @@ Map: Saves your direct messages, your threads, and the channels of your team.
 - Search the messages newer than the watermark in direct messages, group messages, threads where [YOUR_FIRST_NAME] took part, and every channel on the read list of `scripts/slack-channels.md`.
 - Save the raw text to `raw/slack/YYYY-MM-DD-<channel>.txt`.
 - Write `docs/slack/YYYY-MM.md`, in the format of `docs/slack/_template.md`: one section per conversation with the people, a short summary, the open asks, the decisions, and the permalink.
+- Topic map: after the digests, update `summaries/topic-map.md`, one file for every platform, one entry per topic (a project, a decision or a recurring subject). Put each conversation written tonight under one or more topics, and create a topic when none fits: the chat sections of this step, the mail threads of step 2, the meetings of step 1, and the project of the topic in [TASK_MANAGER]. Each place line starts with its platform. For each topic touched: rewrite its two or three sentences to the current state, and update its places with the link, the people and the date of the last message, newest first across platforms. Places with no message for 30 days move to the "Older" line of the topic; topics with no activity for 60 days go to "Dormant" at the end. Then copy the fixed homes into the section "Fixed homes" from the lists they are kept in. The agents read this file first to pick where a draft goes.
 
 ## 4. Google Docs to `docs/`
 
@@ -103,7 +118,9 @@ Map: Updates the file of each person who came up today.
 - Skip people who appear only in mass mail.
 - Before an item goes on the unsure-items memo, search `people/_settled.md` for the name. If the answer is there, apply it.
 - Merge duplicates. Look for files that are the same person: a first name only, a nickname, a misspelling, a changed last name. Merge only when the evidence is clear (the same email address, the same organisation and meetings, or a source that links the two names): keep the fuller file, move every log line, position and commitment into it, add the other name under `aliases:`, fix the `[[wikilinks]]`, and move the old file to `people/_merged/`. Never delete it. List each merge in `people/_merged/merges.md`. Unsure pairs go under "Possible pairs, not merged" and on the unsure-items memo.
-- Rebuild `people/_index.md`.
+- Rebuild `people/_index.md`. The agents and the helpers resolve a name with `memo who <name>`: it reads the people files, their aliases and `people/_settled.md`. A hit by alias only is a candidate to confirm by organisation or email, never a fact. Every helper brief starts with the block that `memo checklist <words of the task>` prints.
+- Closeness: after the log updates and the merges, set `closeness: 1-5` and `closeness_basis` in each people file whose count of direct touchpoints changed, by the rules of `skills/agent/conference-logging/SKILL.md`, section "Closeness score". Leave every file alone whose `closeness_basis` starts with the name of [YOUR_FIRST_NAME]: those are overrides. Log line: `closeness changed N`.
+- Answers that are not sure. An answer of [YOUR_FIRST_NAME] with "probably", "I think", "maybe" or a question mark goes into `people/_settled.md` marked `probable`: never treat it as a fact and never copy it into another file; ask again in the next unsure-items memo, with the evidence. Before an unsure item about a date, search the calendar and the vault for every candidate date and offer all of them. When a live tool (the calendar, the CRM) later contradicts a line of that file, the live tool wins: mark the line as replaced, search the vault for the old value, and fix it in every file in the same commit.
 
 ## 5b. Team pass, to-cover list, and the rundown of the day
 
@@ -111,7 +128,8 @@ Map: Keeps the team file and the to-cover list current, and writes a one-page su
 
 - Update `people/_team.md` for each teammate who came up.
 - `people/_to-cover.md`: add a row for each thing [YOUR_FIRST_NAME] said to raise with someone (in a memo reply, in chat, in mail, in a transcript). Mark a row covered when tonight's transcript covers it. A private row never leaves the vault except in the daily review memo.
-- Write `summaries/days/YYYY-MM-DD.md`: what happened, what was decided, what is new and open, in one page with source links.
+- When [YOUR_FIRST_NAME] asks to put an item on a meeting, also write it into the note of that meeting in [MEETING_NOTES_TOOL] and into the calendar description, not only into [TASK_MANAGER]: the meeting note is what gets read in the meeting.
+- Write `summaries/days/YYYY-MM-DD.md`: what happened, what was decided, what is new and open, in one page with source links. Memos: before the helper of this step starts, pull the replies and notes that [YOUR_FIRST_NAME] wrote that day from the Memo database, as step 12 reads them, into a scratch file, and put its path in the brief. The rundown lists them by workstream code, one line per memo with its code and the decision in a few words, and lists the tasks completed that day from the snapshot. Never write "memos not read" or "tasks not checked": both sources are always on the Mac. Check: the rundown names at least as many memos as were answered that day.
 
 ## 6. Audit pass
 
@@ -123,9 +141,9 @@ Before you finish, reread every summary written tonight. Fix speculation stated 
 
 Map: Sends you the morning memo of things the sync was unsure about.
 
-- Unsure items. Merge the lists of the helpers, drop what the audit pass settled, and send [YOUR_FIRST_NAME] one memo: "**What last night's sync was unsure about**", impact 2, effort micro, workstream SYS. One `- [ ]` line per item, each with the file link, the guess, and a question that takes a few words to answer. Put the merges and the possible duplicate pairs of step 5 in the same memo. Apply the answers in the vault the same day, and write each one to `people/_settled.md`. No unsure items: no memo.
+- Unsure items. Merge the lists of the helpers and drop what the audit pass answered. Then run one check pass on every item that is left, before any of it reaches [YOUR_FIRST_NAME]: `memo who <name>` and the people files for the name and its aliases (a file with that organisation and role answers it), `people/_settled.md`, `memo search`, the chat, and the web for a public fact. Drop each item that the pass answers, apply the answer, and list it under "Answered without asking" with the source. Then send [YOUR_FIRST_NAME] one memo: "**What last night's sync was unsure about**", impact 2, effort micro, workstream SYS. One `- [ ]` line per item, each with the file link, the guess, and a question that takes a few words to answer. Put the merges and the possible duplicate pairs of step 5 in the same memo. Apply the answers in the vault the same day, and write each one to `people/_settled.md`. No unsure items: no memo.
 - Write the log entry.
-- Close the sync memo with one sentence: the counts and any failure.
+- Close the sync memo with one sentence, the counts and any failure, as a routine close: `memo close <id> --routine "<sentence>"`. A scheduled memo needs no answer memo.
 - Apart from the unsure-items memo, send a separate memo only for a failure two nights in a row, or a source that lost access.
 - Secrets found in chat, mail or documents: always write `[redacted]` in the vault. Send a memo only for a live key or token that [YOUR_FIRST_NAME] was not told about before.
 
@@ -141,19 +159,37 @@ Map: Copies every open task into the vault.
 
 Rebuild `asana/tasks.md` from [TASK_MANAGER]: every open task, one section per assignee, one line per task with its due date, its project and its link. Keep the first line under the heading in the form that file gives. Update the `tasks` watermark.
 
+Misc to file: in each project that has a section named "Misc to file", file every task there under its work package and add context, by `skills/agent/task-project-structure`, step 7. Log the count, for example `misc filed 3, unsure 1`.
+
+The task card of the Inbox: from the rows of [YOUR_FIRST_NAME], write `[MEMO_APP_PATH]/data/asana-mine.json`: `{"updated": "<UTC ISO time>", "tasks": [{"gid", "name", "due_on", "project", "parent", "url"}]}`. Only the open tasks of [YOUR_FIRST_NAME] with a due date through 30 days ahead, the overdue ones included. `project` is the project of the task, or else of its parent; `url` is the link of the task. Fold a long run of subtasks under one parent into the parent. Replace the file whole; it is not in git.
+
 ## 9b. Task completions
 
 Map: Checks off tasks you finished, with proof.
 
 For each open task of [YOUR_FIRST_NAME], look for proof that it is done: sent mail, chat, tonight's meetings, the form or page itself. Done with proof: tick it in [TASK_MANAGER] and add it, with the link to the proof, to the list for the daily review ("Ticked as done"). Likely done but unsure: list it under "Done? Reply yes to tick". Never tick the task of another person. Read "What I have learned" in `scripts/task-predictions.md` first, and follow it. Record each change, ticked or redated, as one row of its Pending table: the date, the task link, the action, the reason, the evidence, your confidence. Move a soft due date (no outside deadline) only to a weekday with a free block at least as long as the task, and never move a real deadline.
 
+Before you move the date of an overdue task whose date comes from someone outside (a report to a funder, a form, a filing), check that the source really sets that date (the agreement, the form or its instructions, their mails). If nothing sets it, or the other side has not asked yet, do not move the date: mark the task as waiting on them, remove the due date, add the finding to the description, and say so once in the daily review.
+
 Leave this step out until [YOUR_FIRST_NAME] has said yes to it by memo.
+
+## 9c. Booking availability (optional)
+
+Map: Makes your bookable hours follow your travel, and suggests availability changes that learn from your answers.
+
+Only with a booking tool that has a connector. Follow `skills/agent/booking-availability/SKILL.md`: read `scripts/availability-learning.md`, add a time zone rule for each trip in the next 45 days that has none (if its Settings allow it), and on the days its Settings name send at most one suggestion memo with up to 3 suggestions. Never touch other events of the calendar. Log line: `booking tz rules N, suggestions M`.
 
 ## 10. Backup of the Memo decision log
 
 Map: Saves yesterday's Memo decisions as a file in the vault.
 
 Run `cd [MEMO_APP_PATH] && node --disable-warning=ExperimentalWarning scripts/export-events.js`. It writes `raw/memo-events/YYYY-MM-DD.jsonl`: who did what on which memo, with no memo text.
+
+## 10b. Copy of the live charter
+
+Map: Keeps the rules of your agents in the backup of the vault.
+
+The live charter is `[MEMO_APP_PATH]/local/charters/team.md`. Git ignores `local/`, so without this step it is in no backup. Each night, before the vault commit, copy it to `charters/live/team.md` in the vault (make the folder on the first run). Before the commit, search the copy for tokens, keys and passwords; if one turns up, do not commit it, and send [YOUR_FIRST_NAME] a memo. The copy is read only: the charter is edited on the System page, never in this file.
 
 ## 11. Memo refresh
 

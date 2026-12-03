@@ -7,7 +7,7 @@ description: Draft, get approval for, and post community announcements to the Sl
 
 For internal messages from [YOUR_FIRST_NAME] (to a teammate, a channel or a thread), use `skills/agent/slack-message-drafts/SKILL.md` instead: a new subject is one draft with a formatted header on top and the thread message below, names as hyperlinks, long lists grouped under short bold labels.
 
-Turn a raw opportunity or news item into a properly formatted Slack draft in the own DM of [YOUR_FIRST_NAME], then give direct links so [YOUR_FIRST_NAME] can post it to the right channels.
+Turn a raw opportunity or news item into a properly formatted Slack draft in the main channel itself, then give the direct channel link so [YOUR_FIRST_NAME] can send it.
 
 ## Settings
 
@@ -23,7 +23,7 @@ Fill in later. Until a line is filled, use the default after it.
 
 Pasting markdown from chat into Slack renders badly (literal asterisks and brackets). The fix is to never hand over text to copy as the only option. Always create the post inside Slack with `slack_send_message_draft`, which renders bold, bullets, mentions, and links correctly.
 
-Messages posted through the Slack tools carry a "sent with Claude" label. Community posts should not carry it. So the agent never posts to a channel. It drafts in the own DM of [YOUR_FIRST_NAME], and [YOUR_FIRST_NAME] sends it from Slack after approving it.
+Messages posted through the Slack tools carry a "sent with Claude" label. Community posts should not carry it. So the agent never posts to a channel. It saves a draft in the main channel, and [YOUR_FIRST_NAME] sends it from Slack after approving it.
 
 ## Inputs
 
@@ -61,30 +61,29 @@ Use the format in `references/post-format.md`. Key rules:
 - One short paragraph with the essentials
 - Bullets for what they fund, key details, or requirements (use `-` for bullets, never `*`)
 - Deadline line with a 📅 emoji if there is one
-- Closing ⭐ line with a "here" link
-- Only one link preview. Put the main link last so Slack previews that one. Wrap any other links in the body so they don't dominate.
+- One main call to action, easy to see. The closing ⭐ line with a "here" link is the default, but skip it when the post already links the thing earlier (for example, resource names linked in the bullets).
+- One link only: the main link, last, so Slack previews it. Leave other links out of the body unless the post fails without them.
 - Single message, never split
 - No em dashes anywhere
 - Short sentences, skimmable, conversational
 
 Check the draft against `references/posting-guidelines.md` (minimum requirements differ by type).
 
-### 4. Create the DM draft
+### 4. Create the draft in the main channel
 
-Find the own user ID of [YOUR_FIRST_NAME] with `slack_search_users` (or the self-lookup of the connector), and create the draft in that DM with `slack_send_message_draft`. This renders exactly as it will post, and once [YOUR_FIRST_NAME] sends it, it carries no Claude label.
+Create the draft in the **main channel itself** with `slack_send_message_draft` (the channel ID from the channel map). Never draft in the own DM of [YOUR_FIRST_NAME]: that draft slot is often taken, and moving a draft means copy-pasting and fresh edits. The draft renders exactly as it will post, and once [YOUR_FIRST_NAME] sends it, it carries no Claude label.
 
-If `slack_send_message_draft` returns `draft_already_exists`, ask [YOUR_FIRST_NAME] to send or delete the old DM draft, then retry.
+If `slack_send_message_draft` returns `draft_already_exists`, ask [YOUR_FIRST_NAME] to send or delete the old draft in that channel, then retry.
 
 ### 5. Hand off with links
 
 Send a review memo right away: a draft is not done until [YOUR_FIRST_NAME] has the memo. Agents cannot read drafts, and a draft can show blank or vanish, so the memo always holds the full post text inline as plain text with no asterisks, ready to paste. The memo also gives:
-- A link to the DM where the draft lives: `[SLACK_WORKSPACE_URL]/archives/<DM_ID>`
-- A direct link to the **main channel**: `[SLACK_WORKSPACE_URL]/archives/<MAIN_CHANNEL_ID>`, using the ID from the channel map
+- A direct link to the **main channel**, where the draft waits in the message box: `[SLACK_WORKSPACE_URL]/archives/<MAIN_CHANNEL_ID>`, using the ID from the channel map
 - A direct link to the **topic channel**, if any: `[SLACK_WORKSPACE_URL]/archives/<TOPIC_CHANNEL_ID>`
 - Who you tagged and who you couldn't find
 - Anything you assumed or left out
 
-The flow from there: open the DM, send or copy the draft, post the full message in the main channel, then drop a short pointer in the topic channel. Offer to create the topic-channel pointer as a second DM draft, using the pointer format in `references/post-format.md`, once the main post's permalink exists.
+The flow from there: open the main channel, press send, then drop a short pointer in the topic channel. Offer to create the topic-channel pointer as a draft in that topic channel, using the pointer format in `references/post-format.md`, once the main post's permalink exists.
 
 ### 6. Failure handling
 

@@ -23,6 +23,8 @@ This vault is the personal context library of [YOUR_NAME] ([YOUR_ROLE], [YOUR_OR
   writing/          the writing archive of [YOUR_FIRST_NAME]: what [YOUR_FIRST_NAME] wrote, in the original words.
   me/               writing-voice.md, key-links.md, goals.md.
   summaries/        derived digests. Disposable: they can be built again from the other folders.
+                    summaries/topic-map.md says where each topic lives on every platform: read it before you pick a place for a draft.
+  conferences/      one folder per conference, made by the skill conference-logging: the lists as downloaded, the debriefs, the check after three months.
   scripts/          the playbooks that the scheduled jobs read. Change behavior here, not in the schedules.
                     sync-log.md records each run. lessons.md: shared rules for every agent. Read it after this file.
   drafts/           everything outbound waits here, or as a draft in its tool, for the review of [YOUR_FIRST_NAME].
@@ -48,7 +50,7 @@ This vault is the personal context library of [YOUR_NAME] ([YOUR_ROLE], [YOUR_OR
 
 8. **Candor inward.** Record uncomfortable facts plainly, including critical feedback about [YOUR_FIRST_NAME]. Use the flags `[unverified]`, `[second-hand]` and `[hypothesis]` instead of leaving things out.
 
-9. **Honest authorship.** Claude writes shared content in the first person as Claude, and says so. [YOUR_FIRST_NAME] decides what goes out under the name of [YOUR_FIRST_NAME].
+9. **Honest authorship.** Content that Claude publishes or posts under its own name says that Claude wrote it. A draft that [YOUR_FIRST_NAME] sends under the name of [YOUR_FIRST_NAME] is theirs to review, edit and send; Claude never sends anything as [YOUR_FIRST_NAME].
 
 10. **Nothing leaves this computer without the say-so of [YOUR_FIRST_NAME].** The one approved exception: the vault is backed up to the private GitHub repository `[VAULT_GITHUB_REPO]`. `.gitignore` keeps out `.secrets/` and private exports; never commit those. Whoever edits the vault runs `git pull` first and commits and pushes after, so edits from different sessions do not collide.
 
