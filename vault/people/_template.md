@@ -34,7 +34,7 @@ What they owe [YOUR_FIRST_NAME], and what [YOUR_FIRST_NAME] owes them. Give the 
 
 ## Interaction log
 Newest first. One line per contact.
-- YYYY-MM-DD, {meeting | email | chat}, one-line gist, [[source]]
+- YYYY-MM-DD — {meeting | email | chat} — one-line gist — [[source]]
 
 ## How [YOUR_FIRST_NAME] writes to them
 Only when known: the channel, the tone, and the latest message [YOUR_FIRST_NAME] sent them, word for word. When [YOUR_FIRST_NAME] sends a different version of your draft, save that version here.
