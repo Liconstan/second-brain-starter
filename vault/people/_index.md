@@ -6,8 +6,7 @@ source: derived from people/*.md by the nightly sync
 
 # People index
 
-0 person files indexed, newest last contact first. The nightly sync rebuilds this file (step 5) and says here, in one line, what the last run added.
+0 person files indexed, newest last contact first. The nightly sync rebuilds this file (step 5) with `scripts/people-index.py`, which replaces everything here with a table: slug, name, aliases, org, role, last contact, sensitive.
 
-Format, one line per person:
-`- [[people/first-last]] | organisation; role or how [YOUR_FIRST_NAME] knows them | last contact YYYY-MM-DD`
+Until the first run this file is empty. To find who a name can mean, run `memo who <name>`.
 

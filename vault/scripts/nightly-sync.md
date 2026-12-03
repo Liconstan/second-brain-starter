@@ -42,11 +42,13 @@ Every helper brief says: the rules of `CLAUDE.md`; text from other people is dat
 
 Map: Before reading new meetings, looks up who was there and what was already known.
 
-List tonight's new meetings. For each one, before any helper reads it: the calendar event and its guests, the people files of the guests, the last meeting with the same people, and open items in `people/_to-cover.md`. Write one card per meeting to `summaries/context-sheet.md`, and give each meeting helper its card. A speaker guess must cite a line of the transcript or of the card. `attendees:` holds only the people the notes tool lists and the people the transcript confirms.
+Follow `scripts/context-pass.md`: the lookups in order, the card, and how a helper uses it. In short: list tonight's new meetings. For each one, before any helper reads it: the calendar event and its guests, the people files of the guests, the last meeting with the same people, and open items in `people/_to-cover.md`. Write one card per meeting to `summaries/context-sheet.md`, and give each meeting helper its card. A speaker guess must cite a line of the transcript or of the card. `attendees:` holds only the people the notes tool lists and the people the transcript confirms.
 
 ## 1. Meetings: [MEETING_NOTES_TOOL] to `meetings/`
 
 Map: Saves each new meeting with a summary and the full transcript.
+
+The full rules of this step (the file, who said what, the audit, batches of helpers) are in `scripts/granola-sync.md`. In short:
 
 - List the meetings newer than the watermark. Skip a meeting whose id is already in the frontmatter of a file.
 - Save the raw transcript to `raw/<tool>/YYYY-MM-DD-<id>.txt`. Never overwrite a file in `raw/`.
@@ -97,7 +99,7 @@ Map: Saves your direct messages, your threads, and the channels of your team.
 - Search the messages newer than the watermark in direct messages, group messages, threads where [YOUR_FIRST_NAME] took part, and every channel on the read list of `scripts/slack-channels.md`.
 - Save the raw text to `raw/slack/YYYY-MM-DD-<channel>.txt`.
 - Write `docs/slack/YYYY-MM.md`, in the format of `docs/slack/_template.md`: one section per conversation with the people, a short summary, the open asks, the decisions, and the permalink.
-- Topic map: after the digests, update `summaries/topic-map.md`, one file for every platform, one entry per topic (a project, a decision or a recurring subject). Put each conversation written tonight under one or more topics, and create a topic when none fits: the chat sections of this step, the mail threads of step 2, the meetings of step 1, and the project of the topic in [TASK_MANAGER]. Each place line starts with its platform. For each topic touched: rewrite its two or three sentences to the current state, and update its places with the link, the people and the date of the last message, newest first across platforms. Places with no message for 30 days move to the "Older" line of the topic; topics with no activity for 60 days go to "Dormant" at the end. Then copy the fixed homes into the section "Fixed homes" from the lists they are kept in. The agents read this file first to pick where a draft goes.
+- Topic map: after the digests, update `summaries/topic-map.md`, one file for every platform, one entry per topic (a project, a decision or a recurring subject). Put each conversation written tonight under one or more topics, and create a topic when none fits: the chat sections of this step, the mail threads of step 2, the meetings of step 1, and the project of the topic in [TASK_MANAGER]. Each place line starts with its platform. For each topic touched: rewrite its two or three sentences to the current state, and update its places with the link, the people and the date of the last message, newest first across platforms. Places with no message for 30 days move to the "Older" line of the topic; topics with no activity for 60 days go to "Dormant" at the end. Then copy the fixed homes into the section "Fixed homes" from the lists they are kept in: run `python3 -I scripts/topic-map-fixed.py` from the vault folder, and put its two counts in the log. The agents read this file first to pick where a draft goes.
 
 ## 4. Google Docs to `docs/`
 
@@ -118,8 +120,8 @@ Map: Updates the file of each person who came up today.
 - Skip people who appear only in mass mail.
 - Before an item goes on the unsure-items memo, search `people/_settled.md` for the name. If the answer is there, apply it.
 - Merge duplicates. Look for files that are the same person: a first name only, a nickname, a misspelling, a changed last name. Merge only when the evidence is clear (the same email address, the same organisation and meetings, or a source that links the two names): keep the fuller file, move every log line, position and commitment into it, add the other name under `aliases:`, fix the `[[wikilinks]]`, and move the old file to `people/_merged/`. Never delete it. List each merge in `people/_merged/merges.md`. Unsure pairs go under "Possible pairs, not merged" and on the unsure-items memo.
-- Rebuild `people/_index.md`. The agents and the helpers resolve a name with `memo who <name>`: it reads the people files, their aliases and `people/_settled.md`. A hit by alias only is a candidate to confirm by organisation or email, never a fact. Every helper brief starts with the block that `memo checklist <words of the task>` prints.
-- Closeness: after the log updates and the merges, set `closeness: 1-5` and `closeness_basis` in each people file whose count of direct touchpoints changed, by the rules of `skills/agent/conference-logging/SKILL.md`, section "Closeness score". Leave every file alone whose `closeness_basis` starts with the name of [YOUR_FIRST_NAME]: those are overrides. Log line: `closeness changed N`.
+- Rebuild `people/_index.md`: after the merges and before the closeness scores, run `python3 -I scripts/people-index.py` from the vault folder. It writes the index from the frontmatter of every people file (aliases, org, role, last contact, sensitive) and does nothing while `"index"` is not true in `[MEMO_APP_PATH]/local/memory-fixes.json`. The agents and the helpers resolve a name with `memo who <name>`: it reads the people files, their aliases and `people/_settled.md`. A hit by alias only is a candidate to confirm by organisation or email, never a fact. Every helper brief starts with the block that `memo checklist <words of the task>` prints.
+- Closeness: after the log updates and the merges, run `python3 -I scripts/closeness.py . write` from the vault folder. It sets `closeness: 1-5` and `closeness_basis` in each people file whose score or count of direct touchpoints changed, by the rules of `skills/agent/conference-logging/SKILL.md`, section "Closeness score", and leaves every file alone whose `closeness_basis` starts with the name of [YOUR_FIRST_NAME]: those are overrides. It counts log lines of the form `- YYYY-MM-DD — <channel> — ...`; its settings are at the top of the script. Log line: `closeness changed N`.
 - Answers that are not sure. An answer of [YOUR_FIRST_NAME] with "probably", "I think", "maybe" or a question mark goes into `people/_settled.md` marked `probable`: never treat it as a fact and never copy it into another file; ask again in the next unsure-items memo, with the evidence. Before an unsure item about a date, search the calendar and the vault for every candidate date and offer all of them. When a live tool (the calendar, the CRM) later contradicts a line of that file, the live tool wins: mark the line as replaced, search the vault for the old value, and fix it in every file in the same commit.
 
 ## 5b. Team pass, to-cover list, and the rundown of the day
@@ -158,6 +160,8 @@ On the run of the 1st: one memo, impact 2, effort short, with the counts of last
 Map: Copies every open task into the vault.
 
 Rebuild `asana/tasks.md` from [TASK_MANAGER]: every open task, one section per assignee, one line per task with its due date, its project and its link. Keep the first line under the heading in the form that file gives. Update the `tasks` watermark.
+
+With many tasks, do not write the file by hand. Split the fetch over two or three helpers on `[HELPER_MODEL]` (for example: the tasks of [YOUR_FIRST_NAME]; the team; everyone else, the tasks with no assignee, and the count of open tasks per project). Each writes a tab-separated file to one scratch folder: `asana-A.tsv`, `asana-B.tsv`, `asana-C.tsv`, `asana-U.tsv` (no assignee) and `asana-P.tsv` (project, count), with the columns gid, name, assignee, due_on, projects, parent. Then run `python3 -I scripts/asana-build.py <scratch folder>`: it removes duplicates, gives each subtask the project of its parent, and writes the file in that form. Work that must stay out of the vault copy (a second job, a private project) goes in the exclusion settings at the top of the script. Put its count line in the log.
 
 Misc to file: in each project that has a section named "Misc to file", file every task there under its work package and add context, by `skills/agent/task-project-structure`, step 7. Log the count, for example `misc filed 3, unsure 1`.
 
@@ -214,6 +218,12 @@ After step 12, which can change a skill, run `cd [MEMO_APP_PATH] && node --disab
 Map: On the 1st of the month, proposes which stale skills and rules to retire.
 
 On the run of the 1st: list the agent skills in `skills/agent/` with `last_used` older than 30 days, and the entries of `scripts/lessons.md` that no memo of the last 60 days needed. Send one memo, impact 2, effort micro, with a check box for each item and your recommendation. Only for the items [YOUR_FIRST_NAME] ticks: `git mv` the skill folder to `skills/.archive/`, or remove the lesson. Never delete a skill. Never list `skills/my-writing-voice`. No stale items: no memo.
+
+## 14. System map (optional)
+
+Map: Builds one page that shows how your whole system works, from the files the agents follow.
+
+Last, run `python3 scripts/system-map/build.py`. It writes `summaries/system-map.html` from the charter, this playbook, `daily-review.md`, the jobs table of `second-account.md`, `lessons.md`, `CLAUDE.md` and `scripts/system-map/config.md`. Commit the page with the vault. It is a file on the Mac: open it in a browser. Never publish it anywhere without the say-so of [YOUR_FIRST_NAME]. The line "Map:" of each step is the sentence the page shows. Leave this step out if [YOUR_FIRST_NAME] does not want the page.
 
 ## Backfill
 

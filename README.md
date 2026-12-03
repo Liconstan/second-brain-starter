@@ -31,11 +31,23 @@ Run `npm run setup` again whenever you like: it fills in what you skipped, and i
 | `projects/` | `_index.md`, the registry of workstreams (kind, goal, memo code, owner, where the tasks live, and how an agent labels a task), and `example-workstream/overview.md`, the shape of one workstream. |
 | `meetings/`, `email/`, `docs/slack/` | The templates of a meeting note (with exact quotes and the full transcript), an email month digest, and a chat month digest. |
 | `summaries/` | `context-sheet.md` (one card per meeting: who comes, what is known, what is open), `days/_template.md` (the rundown of a day), and `topic-map.md` (where each topic lives on every platform, so a draft goes to the right place). |
-| `scripts/` | The playbooks: `nightly-sync.md`, `daily-review.md`, `meeting-followups.md`; `lessons.md` (rules from your corrections); `task-predictions.md` (what the sync changed in your tasks, your verdicts, and what it learned); `availability-learning.md` (the same for your bookable hours); `memo-examples.md` (the shape of memos you praised); `sync-state.md`, `sync-log.md`, `slack-channels.md`. |
+| `scripts/` | The playbooks: `nightly-sync.md`, `daily-review.md`, `meeting-followups.md`, and two steps of the sync in full, `context-pass.md` (what to look up before a meeting is read) and `granola-sync.md` (how a meeting file is written); `lessons.md` (rules from your corrections); `task-predictions.md` (what the sync changed in your tasks, your verdicts, and what it learned); `availability-learning.md` (the same for your bookable hours); `memo-examples.md` (the shape of memos you praised); `applications-flagged.md` (the applicants already rated, for the skill `application-rolling-review`); `sync-state.md`, `sync-log.md`, `slack-channels.md`. `second-account.md` with `second-account/` (what runs on which Claude account) and `cloud-agent.md` (optional: the rules of an hourly cloud agent). The scripts below. |
 | `skills/` | Twenty-six skills, listed with when to use each in `skills/README.md`. See below. |
 | `me/` | `writing-voice.md`, `key-links.md`, `goals.md`, and `time-tracking-projects.md` (one project per kind of work, if you track time). |
 | `writing/`, `drafts/`, `asana/`, `inbox/`, `raw/` | Your own writing (for the voice skill), drafts waiting for you, the nightly copy of your tasks, the drop zone for new files, and the originals kept forever. |
 | `dot-gitignore` | Becomes `.gitignore` in your vault: secrets and private exports stay out of git. |
+
+### The scripts of the nightly sync
+
+Small Python programs, standard library only, that do the mechanical steps of the sync so that no model has to. The nightly sync playbook says when each runs. Their settings are at the top of each file; setup fills in the placeholders.
+
+| Script | What it does |
+|---|---|
+| `scripts/people-index.py` | Writes `people/_index.md` again from the frontmatter of every people file. |
+| `scripts/closeness.py` | Sets the closeness score 1 to 5 in each people file from its interaction log. |
+| `scripts/topic-map-fixed.py` | Copies the fixed homes (the channel map and the routing list of meeting follow-ups) into `summaries/topic-map.md`. |
+| `scripts/asana-build.py` | Builds `asana/tasks.md` from the tab-separated files the fetch helpers wrote. |
+| `scripts/system-map/build.py`, with `config.md` | Optional: builds `summaries/system-map.html`, one page that shows how the whole system works. |
 
 ### The skills
 
